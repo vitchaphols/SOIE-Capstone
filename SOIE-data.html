@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOIE — Real Data Edition (Brand XYZ)</title>
+<style>
+:root{
+  --navy:#0f1f3d;--ink:#1a2233;--ink2:#41506b;--muted:#6b7891;--line:#e3e8f0;--line2:#eef2f8;
+  --bg:#f4f6fb;--card:#fff;--brand:#2563eb;--brand2:#1d4ed8;--tint:#eaf1ff;--teal:#0d9488;--teal-t:#e3f6f3;
+  --good:#15803d;--good-t:#e6f4ea;--warn:#b45309;--warn-t:#fdf0d9;--bad:#b91c1c;--bad-t:#fbe8e8;--amber:#d97706;
+  --sans:"Segoe UI",Roboto,-apple-system,"Helvetica Neue",Arial,"Noto Sans Thai",Tahoma,sans-serif;
+  --mono:"SF Mono",Consolas,"Roboto Mono",ui-monospace,monospace;
+  --shadow:0 1px 2px rgba(16,30,60,.06),0 4px 16px rgba(16,30,60,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.25}
+.top{background:var(--navy);color:#fff;padding:14px 26px;display:flex;align-items:center;gap:13px}
+.top .logo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#3b82f6,#22d3ee);display:flex;align-items:center;justify-content:center;font-weight:800;color:#06122b}
+.top .t{font-weight:800;font-size:17px;letter-spacing:.3px}
+.top .s{font-size:11.5px;color:#9fb3da}
+.top .sp{margin-left:auto;display:flex;gap:9px}
+.tbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18);padding:7px 13px;border-radius:8px;font-size:12.5px;cursor:pointer}
+.tbtn:hover{background:rgba(255,255,255,.22)}
+.notice{background:linear-gradient(90deg,#eff6ff,#f0f9ff);border-bottom:1px solid #cfe0ff;color:#1e3a5f;padding:9px 26px;font-size:12.5px}
+.notice b{color:var(--brand2)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 26px 70px}
+.page-h h1{font-size:22px;letter-spacing:-.4px}
+.page-h .sub{color:var(--muted);font-size:13px;margin-top:4px;max-width:820px}
+.sec-h{font-size:15px;font-weight:700;margin:26px 0 12px;display:flex;align-items:center;gap:9px}
+.tag{font-size:10.5px;font-weight:700;color:var(--brand);background:var(--tint);padding:2px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.5px}
+.tag.teal{color:var(--teal);background:var(--teal-t)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.pad{padding:18px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.col{flex:1;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi .l{font-size:11.5px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:23px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
+.kpi .x{font-size:11.5px;color:var(--muted);margin-top:3px}
+.kpi .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+.b1 .bar{background:var(--brand)}.b2 .bar{background:var(--teal)}.b3 .bar{background:var(--purple,#6d28d9)}.b4 .bar{background:var(--amber)}.b5 .bar{background:var(--good)}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line2);font-size:13px}
+.kv:last-child{border-bottom:0}.kv .k{color:var(--muted)}.kv .v{font-weight:600;text-align:right}
+.note{background:#f7f9fc;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:8px;padding:11px 13px;font-size:12.5px;color:var(--ink2)}
+.note.tip{border-left-color:var(--teal);background:#f1faf9}.note.warn{border-left-color:var(--amber);background:#fffaf0}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid transparent}
+.b-good{background:var(--good-t);color:var(--good);border-color:#bfe3c9}.b-warn{background:var(--warn-t);color:var(--warn);border-color:#f4d8a8}
+.b-bad{background:var(--bad-t);color:var(--bad);border-color:#f1c2c2}.b-neu{background:#eef1f7;color:var(--ink2);border-color:#dde3ee}
+.score-pill{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:25px;border-radius:7px;font-weight:800;font-size:12.5px;color:#fff;padding:0 8px}
+.sc-hi{background:linear-gradient(135deg,#dc2626,#ef4444)}.sc-md{background:linear-gradient(135deg,#d97706,#f59e0b)}.sc-lo{background:linear-gradient(135deg,#0d9488,#14b8a6)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{background:#f7f9fc;color:var(--ink2);font-weight:700;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line2)}
+.tbl tbody tr:hover{background:var(--tint)}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl .bname{font-weight:600}.tbl .sub{font-size:11px;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:6px}
+.barline{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;font-size:12.5px}
+.barline .bt{height:9px;border-radius:5px;background:#eef1f7;overflow:hidden}.barline .bf{height:100%;border-radius:5px}
+.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:11px}.mono{font-family:var(--mono)}.pos{color:var(--good)}.neg{color:var(--bad)}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--brand);color:#fff;border:1px solid var(--brand2);padding:8px 14px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+input[type=range]{width:100%}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media print{.top .sp,.tbtn,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">SO</div>
+  <div><div class="t">SOIE — Real Data Edition</div><div class="s">Store Opportunity Intelligence Engine · Brand XYZ sales &amp; traffic</div></div>
+  <div class="sp"><button class="tbtn" onclick="window.print()">🖶 Print</button></div>
+</div>
+<div class="notice"><b>Real data:</b> 40 stores × 25 months of <b>actual monthly sales and foot traffic</b> (Brand XYZ, Jun 2024 – Jun 2026). The benchmark model below is a Ridge regression trained <b>live in your browser</b> with <b>time-based cross-validation</b>. Structural features other than traffic/seasonality/format are not in this dataset and are omitted here.</div>
+<div class="wrap" id="app"></div>
+<script>
+const MONTHS=["2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"];
+const STORES=[
+  {n:"Central Chidlom",r:"Central",s:[15251619,32266667,26271429,20112571,18590476,53769810,29103619,38860095,22448190,58521333,19696762,22919924,21191429,24967048,24118857,23036000,24077714,56899810,25766667,35114667,28431752,50001219,21864838,19021333,28718286],t:[155000,210000,176250,180000,165000,236250,260000,318750,191250,287500,148750,188750,128750,162500,207500,178750,187500,248750,177500,235000,216250,242500,150000,136250,177500]},
+  {n:"Central Lardprao",r:"Central",s:[102126286,35012762,36680381,37567238,31794286,101444857,48066571,57473048,41335238,60880381,38255048,32536714,91666857,36550476,34330095,32654476,38137905,109264190,39449333,64545714,44270600,33266010,41461924,23676667,110303429],t:[571250,425000,415000,452500,433750,482500,480000,616250,481250,578750,406250,361250,506250,358750,396250,392500,377500,583750,377500,600000,435000,342500,416250,308750,520000]},
+  {n:"Central Complex",r:"Central",s:[4211429,6518095,2757143,2975238,3891429,3819048,3116190,3877810,5281905,7933143,3360952,4089524,3619048,6481905,3692762,3293333,5731810,4782667,6835810,7840762,8440571,2990038,4411486,3483048,6279333],t:[53750,62500,47500,56250,62500,62500,55000,53750,63750,75000,41250,46250,47500,70000,58750,53750,58750,70000,80000,97500,85000,48750,55000,48750,51250]},
+  {n:"Central Bangna",r:"Central",s:[15381333,34712381,24946476,17162095,82764381,21465429,29525238,40728857,29525143,38739048,71466476,18230381,15669905,33988952,15379619,19931238,68361143,22724571,28975048,39633714,35221400,7925610,73059324,15706857,19657619],t:[176250,216250,227500,186250,330000,212500,218750,313750,217500,252500,293750,170000,148750,183750,138750,150000,258750,166250,181250,256250,232500,87500,268750,133750,150000]},
+  {n:"Central Pinklao",r:"Central",s:[17731810,80438286,29362857,18861143,25057333,30956095,77673429,28011905,24040952,48030762,20434286,18734048,23788571,69196190,18924571,31116762,21874667,21116190,85331048,31548571,37776533,14189990,28268990,25436190,19009524],t:[218750,328750,245000,195000,232500,267500,400000,251250,270000,335000,187500,200000,182500,293750,175000,261250,182500,206250,335000,250000,300000,187500,240000,206250,176250]},
+  {n:"Central Rangsit",r:"Central",s:[8831810,13002095,13122095,9207810,15866857,7896000,10584667,15391619,9923048,22554667,10419810,11767143,10193524,10450476,10632762,11804571,19867429,12712000,13287429,18520571,12023095,15166000,11289467,9721619,14563524],t:[112500,112500,108750,108750,127500,96250,131250,168750,107500,173750,125000,131250,91250,101250,116250,126250,142500,125000,116250,153750,132500,111250,102500,97500,113750]},
+  {n:"Central RamaIII",r:"Central",s:[7438286,10214667,9396571,9624190,11672571,12578857,10641333,16374286,8763238,11216000,7880381,9507476,5866857,9496381,6429333,8869905,8987048,9373333,13125143,18299429,9611562,8076143,7124114,7636190,6298857],t:[92500,103750,85000,100000,117500,123750,96250,136250,86250,136250,87500,85000,68750,93750,95000,91250,90000,98750,108750,117500,88750,80000,76250,73750,58750]},
+  {n:"Central RamaII",r:"Central",s:[9180952,13168952,15235238,13596190,12890476,13043619,13284571,19715905,11977143,17642476,10542095,15792762,8265905,12626667,10793143,17394286,12006476,14556571,14335619,18898667,15590181,8005019,17355267,8538095,12346476],t:[140000,166250,155000,136250,152500,170000,175000,242500,187500,197500,131250,195000,120000,121250,133750,195000,131250,155000,148750,206250,172500,106250,165000,116250,128750]},
+  {n:"Central Zen",r:"Central",s:[19674286,17904190,22117143,17689524,21296952,17429905,16530667,26982952,27085524,49776952,13735238,15880905,13030762,16523810,17526476,15743810,17851048,14228190,19814667,24425048,18054771,12016971,19059838,14192829,13857200],t:[107500,100000,112500,108750,156250,102500,130000,167500,165000,196250,85000,106250,92500,108750,142500,113750,116250,80000,113750,108750,95000,65000,91250,78750,72500]},
+  {n:"Central Phuket",r:"Central",s:[13874667,17512381,15261905,14243810,14070667,14612667,21151238,24110762,16640000,18154857,17839810,16382714,10304000,11285905,10768952,12215048,14641714,10644762,25308000,25919143,18958733,11052438,28804362,8548571,10708476],t:[133750,135000,127500,105000,116250,126250,135000,176250,110000,128750,107500,130000,85000,83750,98750,112500,100000,88750,135000,163750,131250,95000,130000,73750,75000]},
+  {n:"Central Pattaya",r:"Central",s:[6282857,8988952,5761905,7104762,9036952,6666476,10274095,12134762,8329905,11266667,7862095,7392476,7456190,5950667,7024571,8949905,9325524,7236952,10149143,11126029,8348038,7936552,9795343,6032381,6335429],t:[43750,53750,23750,21250,36250,42500,52500,62500,27500,53750,37500,37500,36250,26250,33750,55000,47500,35000,45000,55000,42500,33750,47500,23750,43750]},
+  {n:"Central Chiangmai 2",r:"Central",s:[14605714,53902476,19070095,18439619,20907048,20070095,29741143,35635619,18058667,33720190,18844952,23237590,18099429,50992571,19676000,24934857,23922286,42173143,21836381,42279810,24825505,12933181,25011848,20870514,16513810],t:[182500,266250,185000,170000,173750,195000,248750,290000,193750,271250,177500,200000,157500,238750,158750,213750,180000,265000,176250,283750,191250,142500,216250,170000,148750]},
+  {n:"Central Hadyai 2",r:"Central",s:[14572571,34155619,26236190,18625524,42142286,22027429,30384762,33873714,15596571,23632190,58163238,18149048,18203048,30691619,13011048,20110286,58662095,18865714,11285333,42171810,23762114,12674124,49541848,13392990,23984762],t:[132500,203750,167500,133750,188750,161250,167500,185000,125000,176250,227500,142500,145000,166250,118750,160000,227500,135000,80000,271250,235000,155000,262500,145000,186250]},
+  {n:"Central Salaya",r:"Central",s:[3934286,3728571,5705905,3724762,3867810,3552381,4467524,7019095,4642286,9164000,5907810,4243086,4420952,4276190,4968571,4564952,3918286,3656571,6186286,7423048,4663333,2970724,4306390,3477162,5088190],t:[63750,65000,63750,51250,51250,62500,67500,73750,55000,87500,61250,47500,45000,52500,63750,70000,56250,50000,68750,76250,66250,41250,57500,50000,58750]},
+  {n:"Central WestGate",r:"Central",s:[9486667,8559238,10581143,10138095,11958286,10508571,12447238,17885524,11015429,16912381,9628571,11694762,9671429,7899238,12179048,9217524,12542667,14740952,13109905,16448571,18136524,13473371,9886981,8450095,11868286],t:[146250,142500,147500,130000,138750,142500,158750,201250,156250,172500,133750,150000,111250,115000,126250,118750,152500,152500,135000,173750,171250,113750,118750,120000,111250]},
+  {n:"Central East Ville",r:"Central",s:[8369905,11200000,6806857,10304762,9160000,10668857,12816476,13499048,10574476,12859429,9113524,9970810,8180000,9105905,7005333,12616000,8020381,6946095,11409905,10605143,7457286,7215667,7065505,5693714,7603048],t:[133750,128750,98750,140000,146250,145000,146250,158750,131250,156250,117500,125000,120000,102500,92500,142500,97500,86250,92500,110000,87500,81250,70000,76250,83750]},
+  {n:"Central Korat",r:"Central",s:[2495238,1114286,2078095,2017143,2519048,1939524,2414381,2859381,2169333,1805905,904762,1098952,885714,1482857,1152190,2730857,1908952,1057905,4149143,1427619,2220981,774505,1155667,885181,842286],t:[30000,18750,32500,28750,26250,26250,32500,57500,30000,23750,12500,12500,12500,20000,17500,37500,21250,16250,43750,31250,33750,22500,27500,18750,16250]},
+  {n:"Central Mega Bangna",r:"Central",s:[7540000,9822857,10563810,11605714,10383810,10590286,11440000,16398381,15379810,15957143,7744762,8923048,8478667,11701905,9124000,10731238,14256762,12787619,11892381,14920381,12862286,8096619,9690771,9069752,13614476],t:[115000,127500,133750,161250,162500,176250,163750,221250,198750,170000,107500,121250,110000,136250,127500,145000,151250,136250,138750,161250,146250,93750,126250,112500,123750]},
+  {n:"Central Udon Thani",r:"Central",s:[9542476,19461143,13021143,7274857,16362095,12803714,14569619,18173238,10654286,14586857,11561905,13762714,12016190,16824000,9351810,12334667,12006095,27444190,13771238,18574667,12136590,14624581,9530000,10280419,14720667],t:[98750,138750,151250,97500,143750,157500,168750,187500,140000,147500,110000,146250,112500,153750,125000,125000,125000,188750,136250,155000,141250,127500,113750,117500,113750]},
+  {n:"Central Khonkaen",r:"Central",s:[9928000,7882857,12483429,11089524,10080000,12408381,7825524,29263714,7966667,13338667,6234476,11418333,10671429,10000190,11563048,9358667,10591048,11165143,15289905,28546857,10557229,8961486,9595895,8408571,12895429],t:[133750,92500,136250,117500,102500,138750,116250,185000,101250,128750,92500,117500,105000,123750,125000,106250,110000,115000,113750,192500,133750,91250,91250,88750,108750]},
+  {n:"Central Fashion Island",r:"Central",s:[14660190,19754857,13069524,10626857,16444762,14669524,45616381,24652714,15056190,18924762,20915810,18798381,11022286,25465714,11172571,14319619,17442476,13285143,59568381,24962095,17950276,7980695,16237210,11658552,16743619],t:[158750,145000,143750,123750,153750,155000,226250,238750,150000,187500,168750,176250,126250,173750,123750,143750,160000,146250,225000,203750,178750,93750,140000,131250,140000]},
+  {n:"Central Nakornsawan",r:"Central",s:[2351429,2588571,3919048,2757333,3088571,3872667,2223619,3770810,2436190,2783429,2086476,3664419,1837143,2225714,4419429,2429143,3167238,2267429,1482857,1771429,2202076,2220390,2571686,2039200,1181333],t:[48750,42500,46250,43750,41250,55000,43750,70000,48750,43750,31250,50000,30000,35000,55000,42500,38750,37500,26250,28750,43750,35000,35000,32500,22500]},
+  {n:"Central Rama 9",r:"Central",s:[11226095,11029524,9612381,11692762,12405714,13221143,11891619,23603000,7360190,18082476,6185905,12353667,7966095,9686286,8922286,10383619,10255619,6703238,17076381,9950857,15428962,4625371,10610876,7282476,10293619],t:[130000,126250,101250,142500,133750,138750,122500,200000,97500,180000,70000,133750,98750,83750,92500,122500,110000,82500,132500,113750,141250,71250,103750,80000,87500]},
+  {n:"Robinson Nakhon Si Thammarat 2",r:"Robinson",s:[8905714,12764762,9985714,15112381,9438095,15047238,12678095,16770000,11568000,14282476,7827048,10720619,8063810,8290476,10574286,11905905,11697143,9080381,9825333,15347238,13922648,6614438,21185048,9571905,13393333],t:[95000,101250,96250,121250,86250,136250,98750,128750,115000,117500,80000,121250,95000,66250,108750,120000,110000,107500,75000,132500,153750,81250,122500,78750,131250]},
+  {n:"Robinson  Rangsit",r:"Robinson",s:[6383810,9210476,5429524,7302857,5115238,6037429,6985048,12045524,5869143,10319619,4662857,5106476,4401905,6931619,4134857,6000762,6230476,6253524,7683619,9817905,5285010,2953038,4628657,4912000,4228952],t:[91250,108750,82500,90000,67500,87500,102500,135000,71250,112500,65000,70000,55000,66250,60000,70000,70000,72500,77500,96250,67500,50000,66250,48750,48750]},
+  {n:"Robinson  Chiang Mai",r:"Robinson",s:[6803810,10128571,7452381,7685714,8537143,8592762,9295905,13587571,8971429,11586476,6358095,6717857,7848571,7374286,6880952,8003619,8089524,9499619,12015238,10533143,11003867,7275238,6643410,7587429,11129524],t:[83750,117500,108750,85000,86250,95000,110000,130000,103750,103750,83750,75000,82500,87500,88750,88750,91250,101250,102500,111250,101250,82500,75000,77500,101250]},
+  {n:"Robinson  Sriracha",r:"Robinson",s:[31460381,6798095,6591429,5306667,7007429,7624857,19712190,17320238,14953333,14741333,9658286,10769619,28860000,9625905,10731810,11607048,16973143,11466857,16283429,18279048,13633505,14426210,9779905,6494762,39532190],t:[113750,72500,77500,61250,76250,68750,138750,122500,92500,108750,90000,88750,121250,63750,78750,92500,92500,87500,103750,125000,98750,82500,76250,65000,121250]},
+  {n:"Robinson Chonburi",r:"Robinson",s:[5480000,17181333,11099429,5171429,10191619,10168286,25627619,14708905,10006667,12334476,10113143,8361429,9416190,10512571,12019048,7398286,13821143,13675810,31514667,15974286,6209905,8140657,13062362,5672857,13932571],t:[96250,135000,122500,85000,112500,136250,170000,178750,122500,127500,107500,88750,105000,103750,120000,101250,126250,116250,166250,170000,90000,77500,100000,76250,110000]},
+  {n:"Robinson Ratchaburi",r:"Robinson",s:[6845333,15923429,6945905,13051619,8783048,10653905,10672286,30981905,7658857,13564952,5912857,11616381,6387810,15826667,9031810,9680381,13195429,7689143,8308571,43721905,12671467,5992381,11416590,4297333,11273333],t:[75000,88750,71250,101250,86250,81250,102500,163750,75000,101250,71250,93750,73750,83750,71250,91250,105000,81250,65000,181250,103750,58750,90000,53750,63750]},
+  {n:"Robinson Chiangrai",r:"Robinson",s:[4000000,5858095,4358095,2799048,4378095,5414286,4773810,6653048,4627905,6375429,5632381,6079619,3640952,5734286,5632190,4895048,4880190,5109333,5942667,7353333,5419867,4732038,3711619,2988381,4996857],t:[53750,43750,43750,42500,48750,60000,60000,83750,41250,62500,48750,50000,33750,50000,50000,53750,53750,57500,56250,83750,62500,52500,42500,43750,50000]},
+  {n:"Robinson Phitsanulok",r:"Robinson",s:[4687619,4789714,6400381,4820762,4352762,6716095,6326476,6519810,5968952,6672381,4491429,5207333,3196190,5043429,5731429,4780000,5957143,5314667,5247048,8022286,5814667,4535238,7574286,3411143,4050286],t:[62500,58750,81250,65000,60000,72500,75000,63750,53750,63750,53750,63750,43750,55000,60000,58750,61250,56250,61250,91250,70000,55000,48750,48750,43750]},
+  {n:"Robinson  Suratthani",r:"Robinson",s:[5079048,7654286,6915238,6340000,6312381,6586190,7812476,8497619,6786667,7926286,5488762,8246048,5170476,7645714,7283238,8074476,8259810,6860952,6948190,10282476,8975429,5765048,5833095,7004762,7162857],t:[58750,48750,45000,52500,58750,50000,55000,57500,50000,71250,52500,66250,48750,63750,57500,68750,55000,46250,72500,82500,71250,48750,47500,55000,63750]},
+  {n:"Robinson Ubon 2",r:"Robinson",s:[5891619,5936190,8543048,6148762,7928571,5781905,6925905,12393476,5088571,8648571,4531429,8625381,7019048,7820000,2865143,5495238,10471619,5918095,3881714,11085905,5364895,14398238,6028952,6058667,3733905],t:[66250,70000,88750,83750,68750,71250,72500,101250,72500,97500,57500,97500,72500,58750,45000,75000,77500,56250,48750,86250,58750,67500,57500,58750,43750]},
+  {n:"Robinson  Rayong",r:"Robinson",s:[6007810,5397524,5567810,5419619,5382286,6371143,7344952,10122952,6038095,5600952,4487619,7239762,2124000,7292381,6204000,7138286,5015619,7755238,3044381,13382286,6695619,2074286,5785714,4222476,4641714],t:[58750,53750,62500,58750,48750,65000,55000,71250,71250,58750,52500,68750,33750,57500,58750,68750,65000,55000,40000,96250,71250,22500,55000,53750,43750]},
+  {n:"Mall Ngam-Wongwan",r:"The Mall Group",s:[9640000,8832381,14756000,15494095,13095810,11747429,46197714,19997238,12796381,16375429,35948190,12453571,11544952,16572190,11164381,20112000,10847238,10529524,54859429,26668190,15733457,7913552,36525133,10983238,10901714],t:[141250,118750,172500,176250,186250,147500,236250,241250,146250,165000,205000,151250,118750,150000,143750,167500,133750,127500,242500,230000,168750,102500,183750,127500,121250]},
+  {n:"Mall Thonburi",r:"The Mall Group",s:[4996381,10158286,9190857,9251810,6893143,9927714,9219524,14049048,6412571,15025524,7395048,10955429,7238667,12425143,8002667,7044571,6192000,11207238,10558667,11649333,7681533,11045133,10379486,6129810,6084857],t:[73750,91250,95000,100000,88750,97500,93750,137500,71250,118750,97500,116250,70000,76250,98750,75000,73750,75000,91250,121250,86250,90000,77500,70000,72500]},
+  {n:"Mall Bangkapi",r:"The Mall Group",s:[7016190,6092762,9802286,9331810,9244381,8316571,11100286,14519619,11415048,14970857,8432381,10145667,8599238,10208762,7295048,10038286,10479429,8553905,11436381,15311048,9167667,13563676,8447810,6043238,13517905],t:[67500,55000,86250,92500,91250,100000,102500,132500,82500,110000,81250,85000,81250,95000,67500,87500,88750,96250,90000,120000,86250,87500,90000,61250,101250]},
+  {n:"Mall Bangkhae",r:"The Mall Group",s:[7054286,41905905,8107619,9508571,10333143,13060476,10508000,44210571,16069143,21350095,9043810,14832952,7980190,38599238,8276571,15078476,14028571,8432190,43213905,19417333,12914990,11361190,14126371,11086743,9706857],t:[96250,192500,113750,122500,126250,140000,132500,250000,140000,178750,107500,128750,97500,205000,95000,151250,130000,98750,203750,166250,127500,103750,116250,117500,117500]},
+  {n:"Emporium",r:"The Mall Group",s:[12795238,12140000,13793333,11156952,8754286,12745333,14329048,17869810,11623619,13750857,11721143,9906762,11933333,11723810,9863810,11443048,8901714,12749524,15862667,13926857,13134095,11493895,9411600,9448952,10411076],t:[60000,70000,71250,51250,65000,68750,63750,80000,53750,70000,80000,56250,56250,61250,68750,61250,45000,56250,68750,66250,37500,47500,32500,35000,43750]},
+  {n:"Siam Paragon",r:"The Mall Group",s:[26420000,78022667,30485714,28533905,27692762,34627714,85565714,57490143,47625714,51180000,21534095,26775429,21040381,74963429,23308952,25644762,31756952,36874095,24291429,88700181,23134286,25218571,31275476,18362819,20251952],t:[257500,337500,233750,255000,215000,251250,376250,386250,270000,276250,165000,197500,182500,326250,182500,207500,211250,238750,187500,386250,181250,150000,200000,118750,147500]},
+  {n:"Mall Ratchasima",r:"The Mall Group",s:[6444952,7924762,10306286,7675619,9573524,5764095,9445905,9137619,7681524,11350095,6794286,7118048,7856190,8180190,6925333,8957143,6208000,8652190,8104381,9659238,19080143,2401143,7888381,5425067,6933524],t:[63750,56250,77500,73750,72500,63750,90000,78750,55000,90000,66250,65000,77500,65000,70000,63750,48750,58750,62500,63750,67500,27500,58750,47500,67500]}
+];
+/* ============================================================================
+   SOIE — Real Data Edition. Benchmark = Ridge regression on REAL store-months.
+   Benchmark features are STRUCTURAL only (traffic, format, seasonality) so the
+   residual (expected − actual) reveals under-performance / under-conversion —
+   the opportunity. Own sales history is deliberately NOT a benchmark input.
+   ============================================================================ */
+let LAMBDA = 2.0;
+
+/* ---- small helpers ---- */
+function sum(a){return a.reduce((x,y)=>x+y,0);}
+function mean(a){return a.length?sum(a)/a.length:0;}
+function median(a){const v=[...a].sort((x,y)=>x-y),n=v.length;return n?(n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2):0;}
+function fmtTHB(n){if(n==null||isNaN(n))return'—';const a=Math.abs(n);if(a>=1e6)return '฿'+(n/1e6).toFixed(2)+'M';if(a>=1e3)return '฿'+Math.round(n/1e3)+'k';return '฿'+Math.round(n);}
+function fmtNum(n){return n==null?'—':Math.round(n).toLocaleString('en-US');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function tierOf(name){const n=name.toLowerCase();
+  if(/paragon|iconsiam|emporium|emsphere|takashimaya|one bangkok/.test(n))return 4;
+  if(n.startsWith('robinson'))return 2; return 3;}
+
+/* ---- Ridge regression from scratch (same proven core as SOIE) ---- */
+const FEAT=['Foot traffic','Store format tier','Seasonality (sin)','Seasonality (cos)'];
+function FEATVEC(r){const a=2*Math.PI*r.moy/12;return [r.traffic, r.tier, Math.sin(a), Math.cos(a)];}
+function solveLinear(A,b){const n=A.length,M=A.map((row,i)=>row.slice().concat([b[i]]));
+  for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;
+    if(Math.abs(M[p][c])<1e-12)return null;const tmp=M[c];M[c]=M[p];M[p]=tmp;const d=M[c][c];
+    for(let j=c;j<=n;j++)M[c][j]/=d;for(let r=0;r<n;r++){if(r!==c){const f=M[r][c];for(let j=c;j<=n;j++)M[r][j]-=f*M[c][j];}}}
+  return M.map(row=>row[n]);}
+function fitRidge(rows,yFn,lambda){const X=rows.map(FEATVEC),y=rows.map(yFn),n=rows.length,k=X[0].length;
+  const mn=[],sd=[];for(let j=0;j<k;j++){let m=0;for(let i=0;i<n;i++)m+=X[i][j];m/=n;let s=0;for(let i=0;i<n;i++)s+=(X[i][j]-m)*(X[i][j]-m);sd[j]=Math.sqrt(s/n)||1;mn[j]=m;}
+  const Z=X.map(row=>row.map((v,j)=>(v-mn[j])/sd[j]));const yb=y.reduce((a,b)=>a+b,0)/n,yc=y.map(v=>v-yb);
+  const A=[],bb=[];for(let a=0;a<k;a++){A[a]=[];let bs=0;for(let b2=0;b2<k;b2++){let s=0;for(let i=0;i<n;i++)s+=Z[i][a]*Z[i][b2];A[a][b2]=s+(a===b2?lambda:0);}for(let i=0;i<n;i++)bs+=Z[i][a]*yc[i];bb[a]=bs;}
+  let beta=solveLinear(A,bb);if(!beta)beta=new Array(k).fill(0);return {beta,mean:mn,std:sd,ybar:yb,k};}
+function predictRidge(m,fv){let p=m.ybar;for(let j=0;j<m.k;j++)p+=m.beta[j]*((fv[j]-m.mean[j])/m.std[j]);return p;}
+
+/* ---- store-month rows ---- */
+function buildRows(){const rows=[];STORES.forEach(st=>{const tier=tierOf(st.n);
+  for(let m=0;m<MONTHS.length;m++){const moy=parseInt(MONTHS[m].split('-')[1],10);
+    rows.push({store:st.n,ret:st.r,tier,mi:m+1,moy,sales:st.s[m],traffic:st.t[m]});}});return rows;}
+
+/* ---- TIME-BASED cross-validation (rolling origin: predict each recent month from its past) ---- */
+function timeCV(rows,lambda){
+  const testMonths=[19,20,21,22,23,24,25];   // the last 7 months
+  let ae=0,ay=0,ssr=0,sst=0,naive=0,cnt=0;
+  const ybar=mean(rows.map(r=>r.sales));
+  testMonths.forEach(mt=>{
+    const train=rows.filter(r=>r.mi<mt), test=rows.filter(r=>r.mi===mt);
+    if(train.length<30||!test.length)return;
+    const m=fitRidge(train,r=>r.sales,lambda);
+    test.forEach(t=>{const yh=predictRidge(m,FEATVEC(t)),yt=t.sales;
+      ae+=Math.abs(yt-yh);ay+=Math.abs(yt);ssr+=(yt-yh)*(yt-yh);sst+=(yt-ybar)*(yt-ybar);
+      const ln=rows.find(r=>r.store===t.store&&r.mi===mt-12); if(ln)naive+=Math.abs(yt-ln.sales);
+      cnt++;});
+  });
+  return {mae:ae/(cnt||1),wape:ae/(ay||1),r2:1-ssr/(sst||1),naiveMae:naive/(cnt||1),n:cnt};
+}
+
+/* ---- fit + score every store ---- */
+function score(){
+  const rows=buildRows();
+  const model=fitRidge(rows,r=>r.sales,LAMBDA);
+  const cv=timeCV(rows,LAMBDA);
+  const byStore={}; rows.forEach(r=>{(byStore[r.store]=byStore[r.store]||[]).push(r);});
+  const stores=Object.keys(byStore).map(name=>{
+    const all=byStore[name], recent=all.filter(r=>r.mi>=14);          // last 12 months
+    const avgAct=mean(recent.map(r=>r.sales));
+    const avgExp=mean(recent.map(r=>predictRidge(model,FEATVEC(r))));
+    const totS=sum(all.map(r=>r.sales)), totT=sum(all.map(r=>r.traffic));
+    return {name,ret:all[0].ret,tier:all[0].tier,traffic:mean(all.map(r=>r.traffic)),
+      conv:totT>0?totS/totT:0, avgAct, avgExp, gap:Math.max(avgExp-avgAct,0)};
+  });
+  // peer benchmark conversion (median within retailer)
+  const grp={}; stores.forEach(s=>{(grp[s.ret]=grp[s.ret]||[]).push(s.conv);});
+  const bench={}; Object.keys(grp).forEach(g=>bench[g]=median(grp[g]));
+  stores.forEach(s=>s.peerConv=bench[s.ret]);
+  // opportunity score = percentile rank of the gap
+  const gaps=stores.map(s=>s.gap), N=stores.length;
+  stores.forEach(s=>{const below=gaps.filter(g=>g<s.gap).length, equal=gaps.filter(g=>g===s.gap).length;
+    let pct=N>1?((below+0.5*(equal-1))/(N-1))*100:50; if(s.gap<=0)pct=0;
+    s.score=Math.max(0,Math.min(100,Math.round(pct)));});
+  stores.sort((a,b)=>b.gap-a.gap);
+  return {model,cv,stores,bench};
+}
+
+/* ---- charts ---- */
+function svgBars(rows){const max=Math.max(...rows.map(r=>r.v),1);
+  return `<div class="bars">`+rows.map(r=>`<div class="barline"><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.l)}</div>
+    <div class="bt"><div class="bf" style="width:${(r.v/max*100).toFixed(1)}%;background:${r.c||'var(--brand)'}"></div></div>
+    <div class="num" style="font-weight:600">${r.f?r.f(r.v):r.v}</div></div>`).join('')+`</div>`;}
+function scatter(stores){
+  const W=580,H=300,pad=46;
+  const xmax=Math.max(...stores.map(s=>s.traffic))*1.06, ymax=Math.max(...stores.map(s=>s.conv))*1.12;
+  const px=v=>pad+(v/xmax)*(W-pad-12), py=v=>H-pad-(v/ymax)*(H-pad-14);
+  const medConv=median(stores.map(s=>s.conv));
+  const pts=stores.map(s=>{const op=s.gap>0;return `<circle cx="${px(s.traffic).toFixed(1)}" cy="${py(s.conv).toFixed(1)}" r="${op?5.5:4.5}" fill="${op?'#dc2626':'#0d9488'}" opacity="0.78"><title>${esc(s.name)} — traffic ${fmtNum(s.traffic)}, conversion ฿${s.conv.toFixed(0)}/visit, gap ${fmtTHB(s.gap)}</title></circle>`;}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">
+    <line x1="${pad}" y1="${H-pad}" x2="${W-6}" y2="${H-pad}" stroke="#c4cede"/><line x1="${pad}" y1="12" x2="${pad}" y2="${H-pad}" stroke="#c4cede"/>
+    <line x1="${pad}" y1="${py(medConv).toFixed(1)}" x2="${W-6}" y2="${py(medConv).toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <text x="${W-8}" y="${(py(medConv)-5).toFixed(1)}" font-size="10" fill="#64748b" text-anchor="end">median conversion ฿${medConv.toFixed(0)}/visit</text>
+    ${pts}
+    <text x="${(W/2).toFixed(0)}" y="${H-12}" font-size="11" fill="#64748b" text-anchor="middle">Foot traffic (visits / month) →</text>
+    <text x="14" y="${(H/2).toFixed(0)}" font-size="11" fill="#64748b" text-anchor="middle" transform="rotate(-90 14 ${(H/2).toFixed(0)})">↑ Conversion (THB / visit)</text>
+  </svg>`;
+}
+function scClass(s){return s>=70?'sc-hi':s>=45?'sc-md':'sc-lo';}
+
+/* ---- render ---- */
+function render(){
+  const R=score(), m=R.cv, stores=R.stores;
+  const totS=sum(STORES.flatMap(s=>s.s)), totT=sum(STORES.flatMap(s=>s.t));
+  const latest=sum(STORES.map(s=>s.s[s.s.length-1]));
+  const avgConv=totT>0?totS/totT:0;
+  const opp=stores.filter(s=>s.gap>0);
+  const imp=R.model.beta.map((b,j)=>({l:FEAT[j],v:Math.abs(b),c:['#2563eb','#6d28d9','#0d9488','#0d9488'][j]})).sort((a,b)=>b.v-a.v);
+  const liftMean=m.r2>0?(1/Math.max(1-m.r2,0.001)):1; // rough: how much sst/ssr
+  document.getElementById('app').innerHTML=`
+  <div class="page-h"><h1>Opportunity on real Brand XYZ data</h1>
+    <div class="sub">A Ridge benchmark predicts each store's <b>expected monthly sales from its foot traffic, format and seasonality</b>; where actual falls below that expectation, the shortfall is the opportunity. Validated with rolling time-based cross-validation on the last 7 months.</div></div>
+
+  <div class="kpis" style="margin-top:18px">
+    <div class="kpi b1"><div class="bar"></div><div class="l">Stores</div><div class="v">${STORES.length}</div><div class="x">${MONTHS[0]} – ${MONTHS[MONTHS.length-1]}</div></div>
+    <div class="kpi b2"><div class="bar"></div><div class="l">Store-months</div><div class="v">${fmtNum(STORES.length*MONTHS.length)}</div><div class="x">${MONTHS.length} months each</div></div>
+    <div class="kpi b3"><div class="bar"></div><div class="l">Latest-month sales</div><div class="v">${fmtTHB(latest)}</div><div class="x">all stores combined</div></div>
+    <div class="kpi b4"><div class="bar"></div><div class="l">Avg conversion</div><div class="v">฿${avgConv.toFixed(0)}</div><div class="x">per visit</div></div>
+    <div class="kpi b5"><div class="bar"></div><div class="l">Stores with a gap</div><div class="v">${opp.length}</div><div class="x">below their peer benchmark</div></div>
+  </div>
+
+  <div class="sec-h"><span class="tag teal">live model</span> Benchmark model &amp; validation</div>
+  <div class="row">
+    <div class="col card pad">
+      <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
+        <div class="kpi b1"><div class="bar"></div><div class="l">MAE (time-based CV)</div><div class="v">${fmtTHB(m.mae)}</div><div class="x">mean abs. error, held-out months</div></div>
+        <div class="kpi b2"><div class="bar"></div><div class="l">WAPE</div><div class="v">${(m.wape*100).toFixed(1)}%</div><div class="x">weighted abs. % error</div></div>
+        <div class="kpi b3"><div class="bar"></div><div class="l">R² (out-of-sample)</div><div class="v">${m.r2.toFixed(2)}</div><div class="x">variance explained vs mean</div></div>
+        <div class="kpi b4"><div class="bar"></div><div class="l">Seasonal-naïve MAE</div><div class="v">${fmtTHB(m.naiveMae)}</div><div class="x">same-month-last-year baseline</div></div>
+      </div>
+      <div class="note tip" style="margin-top:14px"><b>How it's validated:</b> the model is re-fitted on all months <i>before</i> each of the last 7 months and used to predict that month (rolling origin) — genuine forward validation, no look-ahead. R² is measured against predicting the portfolio mean; the seasonal-naïve baseline (a store's own sales 12 months earlier) is shown for comparison and is a tough benchmark because it uses each store's own history, which the structural model deliberately does not.</div>
+    </div>
+    <div class="col card pad" style="flex:0 0 360px">
+      <div class="small muted" style="margin-bottom:8px">Feature importance (|standardised coefficient|, THB)</div>
+      ${svgBars(imp.map(i=>({l:i.l,v:i.v,c:i.c,f:fmtTHB})))}
+      <div class="kv" style="margin-top:12px"><span class="k">Regularisation λ</span><span class="v">${LAMBDA.toFixed(1)}</span></div>
+      <input type="range" min="0" max="10" step="0.5" value="${LAMBDA}" onchange="LAMBDA=parseFloat(this.value);render()">
+      <div class="tiny muted">Foot traffic is by far the strongest predictor — as expected, sales ≈ traffic × conversion.</div>
+    </div>
+  </div>
+
+  <div class="sec-h"><span class="tag">opportunity</span> Store ranking — “high traffic, low conversion” first</div>
+  <div class="row">
+    <div class="col card pad" style="flex:0 0 600px"><div class="small muted" style="margin-bottom:6px">Each dot is a store. <b style="color:#dc2626">Red</b> = below-benchmark (opportunity); <b style="color:#0d9488">teal</b> = at/above benchmark.</div>${scatter(stores)}</div>
+    <div class="col note tip">
+      <b>Reading this (the “retail xG” idea):</b><br>Conversion = sales ÷ visits = THB per visit. A store high on traffic but <i>low</i> on conversion is “under-finishing” its footfall — that vertical distance below the dashed median line is the opportunity. Stores above the line over-convert (no gap).
+      <div class="divider" style="height:1px;background:var(--line);margin:12px 0"></div>
+      <b>Peer benchmark conversion (median THB/visit):</b>
+      ${Object.keys(R.bench).map(g=>`<div class="kv"><span class="k">${esc(g)}</span><span class="v">฿${R.bench[g].toFixed(0)}</span></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:14px">
+   <table class="tbl"><thead><tr>
+     <th>#</th><th>Store</th><th>Retailer</th><th class="num">Traffic/mo</th><th class="num">Conversion</th><th class="num">Peer</th>
+     <th class="num">Actual /mo</th><th class="num">Expected /mo</th><th class="num">Gap /mo</th><th>Opportunity</th>
+   </tr></thead><tbody>
+   ${stores.map((s,i)=>`<tr>
+     <td class="num muted">${i+1}</td>
+     <td><div class="bname">${esc(s.name)}</div></td>
+     <td class="small muted">${esc(s.ret)}</td>
+     <td class="num">${fmtNum(s.traffic)}</td>
+     <td class="num ${s.conv<s.peerConv?'neg':'pos'}">฿${s.conv.toFixed(0)}</td>
+     <td class="num muted">฿${s.peerConv.toFixed(0)}</td>
+     <td class="num">${fmtTHB(s.avgAct)}</td>
+     <td class="num">${fmtTHB(s.avgExp)}</td>
+     <td class="num" style="font-weight:700">${s.gap>0?fmtTHB(s.gap):'—'}</td>
+     <td><span class="score-pill ${scClass(s.score)}">${s.score}</span></td>
+   </tr>`).join('')}
+   </tbody></table>
+  </div>
+
+  <div class="sec-h"><span class="tag">notes</span> Method &amp; limitations</div>
+  <div class="card pad">
+    <ul class="small" style="margin:0;padding-left:18px;color:var(--ink2);line-height:1.75">
+      <li><b>Target:</b> real monthly sales (THB). <b>Benchmark features:</b> foot traffic, store-format tier, and seasonality (month-of-year) — structural drivers only, so the residual is interpretable as opportunity.</li>
+      <li><b>Own sales history is excluded</b> from the benchmark on purpose: a self-referential model would just predict the store's own level and show no gap. (Lagged sales would improve raw <i>forecasting</i> accuracy but defeat opportunity detection.)</li>
+      <li><b>Opportunity Score</b> = percentile rank of the gap (expected − actual, averaged over the last 12 months) across the ${STORES.length} stores — the same scoring logic as the main SOIE tool.</li>
+      <li><b>Limitations:</b> ${STORES.length} stores × ${MONTHS.length} months is a modest panel; strong campaign seasonality (mid-year &amp; year-end peaks) and a few outliers inflate error — WAPE is the more robust metric. Peer-benchmark conversion uses the retailer group, which mixes store sizes; format/size-level peers would sharpen it. Traffic and sales are both promotion-driven, so "expected sales from traffic" carries some endogeneity.</li>
+      <li><b>Scope:</b> this edition uses the 40 stores present in the Brand XYZ file. Branches without data (Emsphere, Iconsiam, One Bangkok, Siam Takashimaya, etc.) are not shown here; the full 60-branch workflow demo remains in <span class="mono">SOIE Capstone Final ver.html</span>.</li>
+    </ul>
+  </div>
+  <p class="tiny muted" style="margin-top:16px">SOIE — Real Data Edition · benchmark trained live in-browser (Ridge, time-based CV) · sales &amp; traffic are real (Brand XYZ); other structural features omitted where not available.</p>`;
+}
+render();
+</script>
+</body>
+</html>

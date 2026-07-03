@@ -1,0 +1,264 @@
+SOIE — COMPLETE BUILD PROMPT (v2, current build)
+================================================================
+Paste this ENTIRE document into your build tool (Claude Code, Claude, ChatGPT, etc.).
+This version reflects the CURRENT SOIE: a real, live-trained opportunity model (not a
+faked score), relabelled as illustrative mock data (not a "demo/prototype"), with a
+store dropdown on the Compare page. Build it as ONE self-contained offline HTML file.
+
+================================================================
+PART 1 — DATA & BUILD RULES (read first; these override anything that conflicts)
+================================================================
+
+USE THIS EXACT BRANCH LIST — DO NOT PARSE ANY EXCEL FILE.
+Use the 60 branches below. Generate deterministic mock values for every other field
+(sales, expected sales, inventory, traffic, confidence, etc.), SEEDED FROM THE BRANCH ID
+so each branch keeps the same values when the page is refreshed. The branch NAMES are
+real businesses; every numeric field is illustrative mock data — never present the
+made-up numbers as the branches' real performance.
+
+There is NO header row. Load all 60 branches. Keep duplicate names as SEPARATE records
+(the duplicates are intentional, with distinct IDs).
+
+const BRANCHES = [
+  { id: "BR001", name: "Siam Paragon" },
+  { id: "BR002", name: "Central Lardprao" },
+  { id: "BR003", name: "Central Chidlom" },
+  { id: "BR004", name: "Central Zen" },
+  { id: "BR005", name: "Emporium" },
+  { id: "BR006", name: "Central Pinklao" },
+  { id: "BR007", name: "Central Mega Bangna" },
+  { id: "BR008", name: "Central Chiangmai 2" },
+  { id: "BR009", name: "Central Phuket" },
+  { id: "BR010", name: "Central Bangna" },
+  { id: "BR011", name: "Central RamaII" },
+  { id: "BR012", name: "Iconsiam" },
+  { id: "BR013", name: "Central Pattaya" },
+  { id: "BR014", name: "Central Fashion Island" },
+  { id: "BR015", name: "Central East Ville" },
+  { id: "BR016", name: "Central Hadyai 2" },
+  { id: "BR017", name: "Mall Bangkapi" },
+  { id: "BR018", name: "Central WestGate" },
+  { id: "BR019", name: "Central Khonkaen" },
+  { id: "BR020", name: "Central Udon Thani" },
+  { id: "BR021", name: "Emsphere" },
+  { id: "BR022", name: "Mall Bangkhae" },
+  { id: "BR023", name: "Mall Ngam-Wongwan" },
+  { id: "BR024", name: "Central Rangsit" },
+  { id: "BR025", name: "Mega Bangna" },
+  { id: "BR026", name: "Mall Ratchasima" },
+  { id: "BR027", name: "Central Changwattana" },
+  { id: "BR028", name: "Robinson Chonburi" },
+  { id: "BR029", name: "Robinson Rama 9" },
+  { id: "BR030", name: "Central RamaIII" },
+  { id: "BR031", name: "Robinson Ubon 2" },
+  { id: "BR032", name: "Central Westville" },
+  { id: "BR033", name: "Central Salaya" },
+  { id: "BR034", name: "Central Korat" },
+  { id: "BR035", name: "Central Nakornsawan" },
+  { id: "BR036", name: "Central Nakhon Pathom" },
+  { id: "BR037", name: "Central Patong" },
+  { id: "BR038", name: "Siam Paragon" },
+  { id: "BR039", name: "Siam Takashimaya" },
+  { id: "BR040", name: "Robinson  Rayong" },
+  { id: "BR041", name: "Siam Takashimaya" },
+  { id: "BR042", name: "Central Complex" },
+  { id: "BR043", name: "Robinson  Suratthani" },
+  { id: "BR044", name: "Robinson Phitsanulok" },
+  { id: "BR045", name: "Mall Thonburi" },
+  { id: "BR046", name: "Robinson  Rangsit" },
+  { id: "BR047", name: "Robinson  Sriracha" },
+  { id: "BR048", name: "Robinson Chiangrai" },
+  { id: "BR049", name: "Robinson  Nakhon Si Thammarat 2" },
+  { id: "BR050", name: "Robinson  Chiang Mai" },
+  { id: "BR051", name: "Robinson Ratchaburi" },
+  { id: "BR052", name: "Robinson Trang" },
+  { id: "BR053", name: "Robinson  Hadyai" },
+  { id: "BR054", name: "Robinson Ayutthaya 2" },
+  { id: "BR055", name: "Robinson  Chanthaburi" },
+  { id: "BR056", name: "Robinson  Saraburi" },
+  { id: "BR057", name: "One Bangkok" },
+  { id: "BR058", name: "Central Ramindra" },
+  { id: "BR059", name: "Robinson Thalang" },
+  { id: "BR060", name: "Central Bangrak" }
+];
+
+Intentional duplicates (keep separate, distinct IDs):
+- Siam Paragon     -> BR001 and BR038
+- Siam Takashimaya -> BR039 and BR041
+Some names have extra spaces (e.g. "Robinson  Rayong"): preserve the original spelling
+for display, but normalise whitespace when searching and de-duplicating.
+
+BUILD RULES
+1. Load exactly 60 branches. No header row: the first row ("Siam Paragon") is a real
+   branch, not a label. Do not skip, drop, or merge any row.
+2. Single source of truth: every section (Overview, Ranking, Detail, Compare, Ask SOIE,
+   Actions, Planner, Pilot, Cost-Benefit, Governance) reads from ONE in-memory data
+   model. One branch's numbers reconcile everywhere they appear.
+3. Charts as inline SVG only. No CDN, no external chart libraries, no external fonts,
+   no API keys — the file must open OFFLINE by double-click.
+4. Mock-data honesty (see LABELLING below): names are real, figures are illustrative.
+5. The opportunity score must come from a REAL trained model (see PART 2), not a
+   hand-coded formula. The chat assistant (Ask SOIE) may explain the score but must
+   NEVER calculate or change it.
+
+When you start, briefly confirm: 60 branches loaded, and the two duplicate-name pairs
+kept as separate records. Then continue without waiting.
+
+================================================================
+PART 2 — THE OPPORTUNITY ENGINE MUST BE A REAL MODEL  (the key requirement)
+================================================================
+
+Do NOT fake the score with a scripted formula. Implement a GENUINE machine-learning
+benchmark that trains live, in the browser, with no external library:
+
+MODEL
+- Algorithm: Ridge regression, implemented from scratch (standardise features, solve the
+  closed-form normal equations (Z'Z + lambda*I)beta = Z'y via Gaussian elimination with
+  partial pivoting; intercept via y-centring). State clearly that in PRODUCTION the
+  primary model would be LightGBM (server-side) with Ridge as the interpretable baseline.
+- Features = STRUCTURAL / demand-side only: foot traffic, local market demand,
+  accessibility, store-format tier, store size, competition, seasonality. DELIBERATELY
+  EXCLUDE execution variables (inventory, assortment, promotion, visits) from the
+  benchmark, so weak execution does not lower the very benchmark you are trying to detect.
+- Target = monthly sales. Generate the mock data so actual = (structural attainable) x
+  (execution efficiency) x noise, where the structural part is a function of the model's
+  features and the efficiency depends on the execution signals. This gives the model real
+  learnable signal AND a meaningful residual gap that surfaces under-executing branches.
+
+TRAINING & METRICS (all computed live)
+- Train on the scoreable (eligible) branches.
+- Report honest 5-fold cross-validated MAE, WAPE, R2, and lift vs a naive mean predictor.
+- Show real SHAP-style per-branch contributions (Ridge: beta_j * standardised_feature_j,
+  in THB) as the "benchmark drivers" — they must reconcile (sum of contributions + mean
+  = the prediction).
+- Provide a Model & Training panel (in Data & Governance) showing: algorithm, n trained,
+  feature count, live MAE/WAPE/R2/lift, a feature-importance chart, a lambda
+  (regularisation) slider that RE-FITS the model in real time, a "last trained"
+  timestamp, and a Retrain button.
+
+SCORING (demonstration logic)
+- Raw Opportunity Gap = max(Expected Peer Sales - Actual Sales, 0)   [Expected = model prediction]
+- Confidence-Adjusted Gap = Raw Gap x Confidence Factor
+- Opportunity Score = percentile rank (0-100) of the positive Confidence-Adjusted Gap
+  among eligible branches.
+- Confidence Factor reflects data completeness, model error, and how typical the branch
+  is. If data is insufficient, DO NOT force a score: show "Not enough reliable data to
+  score" with the reason (limited history / renovation / temporary closure / missing data
+  / no suitable peers). Ineligible branches must never crash any view.
+- Clearly explain the score is a RELATIVE PRIORITY, not a probability, not a sales
+  forecast, not an employee score, and that it can change with period/peers/portfolio/
+  confidence.
+
+UPDATE CADENCE (state this in the Model panel)
+- Score refresh (cheap inference): weekly as POS/inventory data lands.
+- Full retrain: monthly (the unit of analysis is store-month).
+- Drift monitoring: continuous; trigger an off-cycle retrain when held-out error rises.
+
+LABELLING  (important — do NOT call it a demo/prototype)
+- One short, always-visible info line: branch names are real businesses; all sales,
+  inventory and market figures are illustrative mock data, not the branches' actual
+  results; the Opportunity Score comes from a model trained live on this data.
+- Remove any "PROTOTYPE / not a trained or validated system" framing. The model is real.
+- The chat assistant may still honestly note it is a simulated assistant (no live LLM API
+  connected); that is fine and is not the same as calling the whole tool a demo.
+
+================================================================
+PART 3 — APPLICATION SECTIONS (10)
+================================================================
+Call branches "Branches" in the UI. Modern enterprise design suitable for a management
+meeting (professional nav, KPI cards, searchable tables, inline-SVG charts, confidence
+badges, THB formatting, English + Thai toggle, responsive, clear empty/loading/warning
+states). Save manager decisions and comparison selections in browser localStorage.
+Include a "Reset Demo Data" button (clears saved inputs; the deterministic dataset itself
+is unchanged).
+
+1. EXECUTIVE OVERVIEW — KPIs (branches loaded, eligible/unscored, high-opportunity, total
+   and confidence-adjusted opportunity, high-confidence count, awaiting review, weak data,
+   approved), opportunity by area and by branch type, most common execution issues, top
+   priority branches, and a plain-language "Morning Briefing" generated from the real
+   numbers.
+
+2. BRANCH RANKING — ranked table of all 60 with search, sort by any field, filters (area,
+   type, score, gap, confidence, data quality, decision, last visit), natural-language
+   filter ("opportunity above 300,000", "high-confidence branches", "low inventory",
+   "not visited recently", "top ten"), add-to-compare checkbox, and CSV export.
+
+3. INDIVIDUAL BRANCH DETAIL — score + "Explain this Opportunity Score", actual/expected/
+   range/raw gap/confidence-adjusted gap/confidence, portfolio & peer-group rank, 12-month
+   trend, data completeness & warnings, decisions, visit history, manager comments,
+   suggested investigations. Split the explanation into A) Benchmark drivers (real model
+   SHAP) and B) Execution signals (associations to investigate — NOT proven causes).
+
+4. COMPARE BRANCHES (2-5, fully working) — side-by-side aligned columns; absolute and
+   normalised views; highlight best/weakest per row; comparability warning when formats
+   differ; "Ask SOIE to Compare"; print/copy/CSV. To add branches provide BOTH a STORE
+   DROPDOWN (pick a branch with no typing) AND a type-to-search box; also support adding
+   from the ranking table and the branch page. Keep selections when moving between pages.
+
+5. ASK SOIE AI ANALYST — conversational assistant (English & Thai) that explains, compares
+   and summarises USING ONLY the data in the app. Every reply carries: a direct answer,
+   supporting numbers, Branch IDs + names, confidence, data period, suggested
+   investigation, important limitations, a reminder that the manager decides, and a
+   "Show Evidence" control listing the exact fields used. It must NOT invent figures, add
+   branches outside the list, change the score, claim association is causation, guarantee
+   sales, or auto-approve/allocate. Simulate it with structured JavaScript over the data
+   (no API key); structure the code so a secure server-side LLM can replace it later. When
+   data can't support an answer, it refuses gracefully.
+
+6. ACTIONS & FOLLOW-UP — record manager decisions (approve / watchlist / request evidence
+   / override / defer / reject / complete), requiring a written reason for override/defer/
+   reject; log owner, assignee, dates, comment, outcome, model version, data snapshot.
+   Approved branches become a printable, exportable action plan (CSV).
+
+7. BUDGET & RESOURCE PLANNER — inputs (budget, max branches, max visits, team capacity,
+   min confidence, cost per visit, margin, capture rate, months, additional vs reallocated
+   visits, include/exclude areas) and an objective (net benefit / gross profit / total
+   sales / per-visit / balanced coverage). Show selected & excluded branches with reasons,
+   totals, and a gross-profit scenario. Make clear it is scenario planning, not a forecast.
+
+8. PILOT RESULTS — illustrate the evaluation design: 50 treatment vs 50 matched control,
+   difference-in-differences adjusted uplift, gross profit per visit, adoption rate,
+   manager usefulness, fairness by region/size/data quality, and held-out MAE/WAPE. Note
+   the benchmark model is trained but no live field intervention has run, so uplift is a
+   projection.
+
+9. COST-BENEFIT — interactive, editable assumptions (stores, avg gap, capture rate,
+   months, margin, visit cost, additional vs reallocated). Compute incremental sales,
+   gross profit, technology cost and net benefit, and show the reallocation-vs-additional
+   logic honestly (a pilot may not break even before technology cost under the additional
+   model). Anchor defaults to a sensible base case.
+
+10. DATA & GOVERNANCE — data source, rows loaded (60), unique branch names, duplicate-name
+    warning, refresh date, model concept & score formula, the live Model & Training panel
+    (PART 2), confidence definition, known limitations, fairness, audit history, and
+    responsible-use controls: human-in-the-loop approval, low-confidence & missing-data
+    warnings, geographic/size bias, feedback-loop checks, Thailand PDPA / privacy,
+    role-based access, audit logging, model drift, manager override. State explicitly that
+    SOIE must NOT be used as an automatic employee-performance system.
+
+================================================================
+PART 4 — CORE FEATURES TO PRIORITISE (build & fully test first)
+================================================================
+1) Load & preserve every branch.  2) Rank branches.  3) Explain the Opportunity Score
+(full breakdown). 4) Compare 2-5 branches side by side (with the store dropdown).
+5) Ask SOIE to clarify & compare. 6) Record manager decisions. 7) Export an action plan.
+
+================================================================
+PART 5 — TECHNICAL & TESTING
+================================================================
+- ONE self-contained HTML file (HTML+CSS+JS inline). Opens by double-click, no server, no
+  install, no external requests, no API keys. Deterministic mock values seeded from
+  Branch ID. English & Thai. localStorage persistence + Reset. CSV export + print views.
+- Before delivering, test: 60 branches load; duplicate names stay separate; unique IDs;
+  search/filters work; 2-5 branches compare; the Compare dropdown adds a branch with no
+  typing; "Explain Opportunity Score" shows the full calculation; ineligible/unscored
+  branches never crash any view (Compare, Ask SOIE, Detail); decisions persist after
+  refresh; Reset works; CSV/print work; the live model trains and the MAE/WAPE/R2 +
+  feature importance + lambda slider + Retrain all work; no broken buttons; no console
+  errors.
+
+AT THE END, PROVIDE: the completed HTML file; a short data audit (count, duplicates, IDs);
+a list of working functions; a list of simulated functions; an explanation of the
+Opportunity Score; instructions to open and share the file; and how real POS / inventory /
+CRM / prediction-model / LLM services could later replace the mock data and the in-browser
+model.
