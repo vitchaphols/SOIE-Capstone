@@ -1164,7 +1164,7 @@ function renderRanking(){
      <th>#</th>${th('name',LANG==='th'?'สาขา':'Branch')}${th('area',LANG==='th'?'ภูมิภาค':'Area')}
      <th>${LANG==='th'?'ประเภท':'Type'}</th>${th('actualSales',LANG==='th'?'ยอดจริง':'Actual',1)}${th('expected',LANG==='th'?'คาดหวัง':'Expected',1)}
      ${th('rawGap',LANG==='th'?'ช่องว่าง':'Gap',1)}${th('score','Score',1)}<th>${LANG==='th'?'เชื่อมั่น':'Conf.'}</th>
-     <th>${LANG==='th'?'ข้อมูล':'Data'}</th>${th('lastVisitDays',LANG==='th'?'เยี่ยมล่าสุด':'Last visit',1)}<th>${LANG==='th'?'ตัดสินใจ':'Decision'}</th><th class="no-print">⇆</th>
+     <th>${LANG==='th'?'ข้อมูล':'Data'}</th>${th('lastVisitDays',LANG==='th'?'เยี่ยมล่าสุด':'Last visit',1)}<th>${LANG==='th'?'ตัดสินใจ':'Decision'}</th><th class="no-print" title="${LANG==='th'?'บันทึกการตัดสินใจ':'Record a decision'}">✔</th><th class="no-print">⇆</th>
    </tr></thead><tbody>
    ${rows.length?rows.map(x=>{const sel=COMPARE.includes(x.id);
      return `<tr class="${sel?'sel':''}" onclick="navigate('detail','${x.id}')">
@@ -1180,8 +1180,9 @@ function renderRanking(){
       <td>${dqBadge(x)}</td>
       <td class="num small">${x.lastVisitDays}${LANG==='th'?'ว':'d'}</td>
       <td>${decBadge(x.id)}</td>
+      <td class="no-print" onclick="event.stopPropagation()"><button class="btn tiny ghost" onclick="openDecision('${x.id}')" title="${LANG==='th'?'บันทึกการตัดสินใจสำหรับสาขานี้':'Record a manager decision for this branch'}">✔</button></td>
       <td class="no-print" onclick="event.stopPropagation();toggleCompare('${x.id}')"><input type="checkbox" ${sel?'checked':''} ${(!sel&&COMPARE.length>=5)?'disabled':''} style="width:16px;height:16px;cursor:pointer"></td>
-     </tr>`;}).join(''):`<tr><td colspan="13"><div class="empty"><div class="ei">🔍</div>${LANG==='th'?'ไม่พบสาขาที่ตรงกับเงื่อนไข':'No branches match these filters.'}<br><button class="btn ghost sm" style="margin-top:10px" onclick="clearFilters()">${LANG==='th'?'ล้างตัวกรอง':'Clear filters'}</button></div></td></tr>`}
+     </tr>`;}).join(''):`<tr><td colspan="14"><div class="empty"><div class="ei">🔍</div>${LANG==='th'?'ไม่พบสาขาที่ตรงกับเงื่อนไข':'No branches match these filters.'}<br><button class="btn ghost sm" style="margin-top:10px" onclick="clearFilters()">${LANG==='th'?'ล้างตัวกรอง':'Clear filters'}</button></div></td></tr>`}
    </tbody></table>
   </div>`;
 }
@@ -1927,6 +1928,11 @@ function saveFeedback(id){const note=document.getElementById('fb-note').value.tr
 /* ============================================================================
    SECTION 6+8 — ACTIONS & FOLLOW-UP  (decision queue, action plan, audit)
    ============================================================================ */
+/* jump to the ranking and tell the user how to add a decision from there */
+function goAddFromRanking(){
+  navigate('ranking');
+  toast(LANG==='th'?'คลิกปุ่ม ✔ ในแถวสาขาเพื่อบันทึกการตัดสินใจ':'Click the ✔ button on any branch row to record a decision');
+}
 function renderActions(){
   const entries=Object.entries(DECISIONS).map(([id,d])=>({x:byId(id),d})).filter(e=>e.x);
   const approved=entries.filter(e=>e.d.decision==='approve');
@@ -1938,7 +1944,7 @@ function renderActions(){
    <div class="btn-row no-print">
      <button class="btn ghost" onclick="exportActionPlan()">⤓ ${LANG==='th'?'ส่งออกแผน':'Export plan'}</button>
      <button class="btn ghost" onclick="window.print()">🖶 ${LANG==='th'?'พิมพ์แผน':'Print plan'}</button>
-     <button class="btn" onclick="navigate('ranking')">＋ ${LANG==='th'?'เพิ่มจากการจัดอันดับ':'Add from ranking'}</button></div></div>
+     <button class="btn" onclick="goAddFromRanking()">＋ ${LANG==='th'?'เพิ่มจากการจัดอันดับ':'Add from ranking'}</button></div></div>
 
   <div class="kpis" style="margin-top:16px">
     ${kpi('b1',LANG==='th'?'อนุมัติ (ในแผน)':'Approved (on plan)',approved.length,'')}
@@ -1947,7 +1953,7 @@ function renderActions(){
     ${kpi('b2',LANG==='th'?'รวมโอกาสในแผน':'Plan opportunity',fmtTHB(approved.reduce((s,e)=>s+(e.x.eligible?e.x.cAdjGap:0),0))+'/mo','')}
   </div>
 
-  ${entries.length===0?`<div class="card pad" style="margin-top:18px"><div class="empty"><div class="ei">✔</div>${LANG==='th'?'ยังไม่มีการตัดสินใจ ไปที่การจัดอันดับหรือรายละเอียดสาขาเพื่อบันทึก':'No decisions yet. Go to the ranking or a branch page to record one.'}<br><button class="btn sm" style="margin-top:12px" onclick="navigate('ranking')">${LANG==='th'?'ไปที่การจัดอันดับ':'Open ranking'}</button></div></div>`:`
+  ${entries.length===0?`<div class="card pad" style="margin-top:18px"><div class="empty"><div class="ei">✔</div>${LANG==='th'?'ยังไม่มีการตัดสินใจ — เปิดหน้าจัดอันดับแล้วคลิกปุ่ม ✔ ในแถวสาขา (หรือใช้ปุ่ม “บันทึกการตัดสินใจ” ในหน้ารายละเอียดสาขา)':'No decisions yet — open the ranking and click the ✔ button on any branch row (or use “Record decision” on a branch page).'}<br><button class="btn sm" style="margin-top:12px" onclick="goAddFromRanking()">${LANG==='th'?'ไปที่การจัดอันดับ':'Open ranking'}</button></div></div>`:`
   <div class="sec-h">📋 ${LANG==='th'?'แผนปฏิบัติการ (สาขาที่อนุมัติ)':'Action plan (approved branches)'} <span class="tag">${approved.length}</span></div>
   ${approved.length?actionTable(approved):`<div class="note">${LANG==='th'?'ยังไม่มีสาขาที่อนุมัติ':'No approved branches yet.'}</div>`}
   ${queue.length?`<div class="sec-h">⏳ ${LANG==='th'?'คิวรอพิจารณา':'Review queue'} <span class="tag">${queue.length}</span></div>`+actionTable(queue):''}

@@ -29,6 +29,8 @@ each estimate. A separate rule-based assistant ("Ask SOIE") explains and compare
 | `SOIE Capstone Final ver.html` | The full decision-support tool — 10 modules (Overview, Ranking, Detail, Compare, Ask SOIE, Actions, Budget Planner, Pilot, Cost–Benefit, Governance). English / Thai. Runs on real data for 40 branches + synthetic demo for the rest. |
 | `SOIE-data.html` | Focused edition: trains the benchmark on the real store-month panel with **time-based cross-validation** and reports live **MAE / WAPE / R²**. |
 | `SOIE-model.js` | Standalone ML core (data prep, Ridge regression, cross-validation, SHAP) for review. Optionally runs with `node SOIE-model.js`. |
+| `SOIE-model-comparison.js` | **Model selection evidence:** data preprocessing, feature engineering, chronological (rolling-origin) validation, and a comparison of five prediction approaches — mean baseline, seasonal-naive, Ridge, log-Ridge, and **log–log Ridge (selected)**. Run with `node SOIE-model-comparison.js`. |
+| `SOIE-model-comparison.html` | The same comparison, runnable by **double-click** in a browser (no Node required). |
 | `Brand_XYZ_Sales.csv` | Real monthly sales — 40 stores × 25 months (Jun 2024 – Jun 2026). |
 | `Brand_XYZ_Traffic.csv` | Real monthly foot traffic — same stores and months. |
 | `Brand_XYZ_store_month.csv` | Tidy long table (one row per store-month) used for modelling. |
